@@ -15,13 +15,14 @@ git clone <this repo> && cd <this repo>
 python3 -m venv .venv && source .venv/bin/activate      # Python 3.12
 pip install -r requirements.txt
 bash reproduce.sh                                        # 2-5 minutes
-git status                                               # empty: every number matches the committed outputs
+git status                                               # empty: every output matches the committed one
 ```
 
 `reproduce.sh` recomputes every AUC, bootstrap range and test from the saved judge scores and labels in
 `datasets/derived/tb2/`, then writes `current_direction/final_report/results/report_numbers.json` (every number
 the report cites, each with its source file) and the two result figures. All outputs are committed and the
-bootstraps are seeded, so a clean run changes no file.
+bootstraps are seeded, so a clean run changes no file. (On another system the PDF and PNG figures may differ
+in bytes but not in what they show; every JSON number matches exactly.)
 
 ## Where each report result comes from
 
