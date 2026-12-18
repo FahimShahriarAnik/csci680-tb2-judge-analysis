@@ -1,0 +1,12 @@
+{
+ "floor_auc": 0.5323,
+ "range95": [
+  0.4969,
+  0.569
+ ],
+ "what": "within-cell AUC of step count alone (fewer steps = pass), OpenHands merged, other harnesses raw",
+ "bar": "a step range counts as enough when the judge's 95% task-range lower bound is above floor_auc",
+ "cells": 788,
+ "runs": 3828,
+ "bootstrap": "task, 20000 resamples, seed 0"
+}

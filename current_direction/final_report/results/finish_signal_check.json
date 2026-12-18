@@ -1,0 +1,189 @@
+{
+ "method": "Same method as rq4_gate.py and the floor in build_prompts_rq4.py: within-cell AUC (mean over cells of the share of pass-fail pairs where the passing run scores higher, ties half), cells kept when still mixed, 95% task bootstrap with 20,000 resamples and numpy default_rng(0). Floor = step count alone (fewer steps = pass) on the same runs. Ending = endings.parquet (tb2_deep_dive/scripts/endings.py): \"submitted\" = finish signal, \"cut_off\" = last step is a tool call with no finish (time limit, step limit or crash).",
+ "all_runs": {
+  "runs": 3828,
+  "floor": {
+   "auc": 0.5323,
+   "range95": [
+    0.4969,
+    0.569
+   ],
+   "cells": 788,
+   "tasks": 77
+  },
+  "qwen3.8-27b_steps_1_100": {
+   "auc": 0.6975,
+   "range95": [
+    0.6597,
+    0.7349
+   ],
+   "cells": 788,
+   "tasks": 77,
+   "above_floor": true
+  },
+  "qwen3.8-27b_steps_1_75": {
+   "auc": 0.6119,
+   "range95": [
+    0.5846,
+    0.6382
+   ],
+   "cells": 788,
+   "tasks": 77,
+   "above_floor": true
+  },
+  "qwen3.8-27b_steps_1_50": {
+   "auc": 0.5644,
+   "range95": [
+    0.5385,
+    0.5902
+   ],
+   "cells": 788,
+   "tasks": 77,
+   "above_floor": true
+  },
+  "qwen3.8-27b_steps_1_25": {
+   "auc": 0.5237,
+   "range95": [
+    0.5046,
+    0.5424
+   ],
+   "cells": 788,
+   "tasks": 77,
+   "above_floor": false
+  },
+  "haiku-4.5_steps_1_100": {
+   "auc": 0.7012,
+   "range95": [
+    0.6619,
+    0.7399
+   ],
+   "cells": 788,
+   "tasks": 77,
+   "above_floor": true
+  },
+  "haiku-4.5_steps_1_75": {
+   "auc": 0.6259,
+   "range95": [
+    0.5952,
+    0.6547
+   ],
+   "cells": 788,
+   "tasks": 77,
+   "above_floor": true
+  },
+  "haiku-4.5_steps_1_50": {
+   "auc": 0.5578,
+   "range95": [
+    0.5309,
+    0.585
+   ],
+   "cells": 788,
+   "tasks": 77,
+   "above_floor": false
+  }
+ },
+ "finish_signal_only": {
+  "runs": 3251,
+  "floor": {
+   "auc": 0.5235,
+   "range95": [
+    0.4872,
+    0.5612
+   ],
+   "cells": 678,
+   "tasks": 77
+  },
+  "qwen3.8-27b_steps_1_100": {
+   "auc": 0.6581,
+   "range95": [
+    0.6228,
+    0.694
+   ],
+   "cells": 678,
+   "tasks": 77,
+   "above_floor": true
+  },
+  "qwen3.8-27b_steps_1_75": {
+   "auc": 0.5954,
+   "range95": [
+    0.5684,
+    0.622
+   ],
+   "cells": 678,
+   "tasks": 77,
+   "above_floor": true
+  },
+  "qwen3.8-27b_steps_1_50": {
+   "auc": 0.5643,
+   "range95": [
+    0.5365,
+    0.5925
+   ],
+   "cells": 678,
+   "tasks": 77,
+   "above_floor": true
+  },
+  "qwen3.8-27b_steps_1_25": {
+   "auc": 0.5231,
+   "range95": [
+    0.5031,
+    0.5425
+   ],
+   "cells": 678,
+   "tasks": 77,
+   "above_floor": false
+  },
+  "haiku-4.5_steps_1_100": {
+   "auc": 0.6638,
+   "range95": [
+    0.6272,
+    0.7019
+   ],
+   "cells": 678,
+   "tasks": 77,
+   "above_floor": true
+  },
+  "haiku-4.5_steps_1_75": {
+   "auc": 0.599,
+   "range95": [
+    0.5693,
+    0.6274
+   ],
+   "cells": 678,
+   "tasks": 77,
+   "above_floor": true
+  },
+  "haiku-4.5_steps_1_50": {
+   "auc": 0.5495,
+   "range95": [
+    0.5202,
+    0.5792
+   ],
+   "cells": 678,
+   "tasks": 77,
+   "above_floor": false
+  }
+ },
+ "finding11_pooled_steps_1_100_haiku": {
+  "all_runs": {
+   "auc": 0.8274,
+   "range95": [
+    0.7935,
+    0.8588
+   ],
+   "runs": 11962,
+   "resamples": 2000
+  },
+  "finish_signal_only": {
+   "auc": 0.8059,
+   "range95": [
+    0.7687,
+    0.8409
+   ],
+   "runs": 9907,
+   "resamples": 2000
+  },
+  "runs_without_finish_signal": 2055,
+  "runs_unmatched_ending": 0
+ }
+}

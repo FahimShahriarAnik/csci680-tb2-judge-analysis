@@ -1,0 +1,18 @@
+{
+ "share": 25,
+ "runs_total": 3828,
+ "runs_tried": 3828,
+ "runs_scored": 3828,
+ "cells": 788,
+ "auc": 0.5237,
+ "auc_size_weighted": 0.525,
+ "auc_pooled": 0.5514,
+ "range95": [
+  0.5046,
+  0.5424
+ ],
+ "floor": 0.5323,
+ "passed": false,
+ "complete": true,
+ "unscored": 0
+}

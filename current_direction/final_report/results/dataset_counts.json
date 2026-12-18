@@ -1,0 +1,212 @@
+{
+ "block_b": {
+  "cells": 2848,
+  "runs": 14129,
+  "tasks": 89,
+  "agent_models": 8,
+  "harnesses": 4,
+  "pass_rate": 0.275,
+  "runs_with_trajectory_flag": 13658,
+  "models": [
+   "claude-haiku-4-5",
+   "claude-opus-4-1",
+   "claude-sonnet-4-5",
+   "gemini-2.5-flash",
+   "gemini-2.5-pro",
+   "gpt-5",
+   "gpt-5-mini",
+   "gpt-5-nano"
+  ],
+  "harness_names": [
+   "mini-swe-agent",
+   "native",
+   "openhands",
+   "terminus-2"
+  ]
+ },
+ "block_b_mixed_all_runs": {
+  "cells": 936,
+  "runs": 4645,
+  "tasks": 77,
+  "agent_models": 8,
+  "harnesses": 4,
+  "pass_rate": 0.4689
+ },
+ "rq1_first8": {
+  "cells": 693,
+  "runs": 3116,
+  "tasks": 73,
+  "agent_models": 8,
+  "harnesses": 4,
+  "pass_rate": 0.4682,
+  "median_raw_steps": 33.0,
+  "by_harness": {
+   "mini-swe-agent": {
+    "cells": 153,
+    "runs": 673,
+    "tasks": 59,
+    "agent_models": 8,
+    "harnesses": 1,
+    "pass_rate": 0.4591,
+    "median_raw_steps": 23.0
+   },
+   "native": {
+    "cells": 180,
+    "runs": 780,
+    "tasks": 58,
+    "agent_models": 8,
+    "harnesses": 1,
+    "pass_rate": 0.4987,
+    "median_raw_steps": 33.0
+   },
+   "openhands": {
+    "cells": 219,
+    "runs": 1046,
+    "tasks": 66,
+    "agent_models": 8,
+    "harnesses": 1,
+    "pass_rate": 0.4675,
+    "median_raw_steps": 56.0
+   },
+   "terminus-2": {
+    "cells": 141,
+    "runs": 617,
+    "tasks": 52,
+    "agent_models": 8,
+    "harnesses": 1,
+    "pass_rate": 0.4408,
+    "median_raw_steps": 21.0
+   }
+  }
+ },
+ "rq1_last8": {
+  "cells": 586,
+  "runs": 2420,
+  "tasks": 73,
+  "agent_models": 8,
+  "harnesses": 4,
+  "pass_rate": 0.5021,
+  "median_raw_steps": 31.0,
+  "by_harness": {
+   "mini-swe-agent": {
+    "cells": 138,
+    "runs": 581,
+    "tasks": 56,
+    "agent_models": 8,
+    "harnesses": 1,
+    "pass_rate": 0.4819,
+    "median_raw_steps": 23.0
+   },
+   "native": {
+    "cells": 161,
+    "runs": 672,
+    "tasks": 57,
+    "agent_models": 8,
+    "harnesses": 1,
+    "pass_rate": 0.5164,
+    "median_raw_steps": 33.0
+   },
+   "openhands": {
+    "cells": 174,
+    "runs": 735,
+    "tasks": 62,
+    "agent_models": 8,
+    "harnesses": 1,
+    "pass_rate": 0.5061,
+    "median_raw_steps": 59.0
+   },
+   "terminus-2": {
+    "cells": 113,
+    "runs": 432,
+    "tasks": 50,
+    "agent_models": 8,
+    "harnesses": 1,
+    "pass_rate": 0.5,
+    "median_raw_steps": 19.5
+   }
+  }
+ },
+ "rq1_first8_candidate_runs": 3390,
+ "rq1_last8_candidate_runs": 2843,
+ "block_b_runs_with_trajectory": {
+  "cells": 2841,
+  "runs": 13649,
+  "tasks": 89,
+  "agent_models": 8,
+  "harnesses": 4,
+  "pass_rate": 0.2846
+ },
+ "rq2_mixed_before_drop": {
+  "cells": 906,
+  "runs": 4396,
+  "tasks": 77,
+  "agent_models": 8,
+  "harnesses": 4,
+  "pass_rate": 0.472
+ },
+ "rq2_dropped_haiku_agent": {
+  "cells": 118,
+  "runs": 568,
+  "tasks": 54,
+  "agent_models": 1,
+  "harnesses": 4,
+  "pass_rate": 0.4754
+ },
+ "rq2_set": {
+  "cells": 788,
+  "runs": 3828,
+  "tasks": 77,
+  "agent_models": 7,
+  "harnesses": 4,
+  "pass_rate": 0.4715,
+  "median_steps_merged": 17.0,
+  "median_raw_events": 19.0,
+  "ended_with_finish_signal": 3251,
+  "ended_without_finish_signal": 577,
+  "pass_rate_without_finish_signal": 0.1369,
+  "by_harness": {
+   "mini-swe-agent": {
+    "cells": 187,
+    "runs": 914,
+    "tasks": 67,
+    "agent_models": 7,
+    "harnesses": 1,
+    "pass_rate": 0.4617,
+    "median_steps_merged": 15.0,
+    "median_raw_events": 15.0
+   },
+   "native": {
+    "cells": 201,
+    "runs": 936,
+    "tasks": 69,
+    "agent_models": 7,
+    "harnesses": 1,
+    "pass_rate": 0.4872,
+    "median_steps_merged": 19.0,
+    "median_raw_events": 19.0
+   },
+   "openhands": {
+    "cells": 199,
+    "runs": 981,
+    "tasks": 67,
+    "agent_models": 7,
+    "harnesses": 1,
+    "pass_rate": 0.475,
+    "median_steps_merged": 25.0,
+    "median_raw_events": 49.0
+   },
+   "terminus-2": {
+    "cells": 201,
+    "runs": 997,
+    "tasks": 70,
+    "agent_models": 7,
+    "harnesses": 1,
+    "pass_rate": 0.4624,
+    "median_steps_merged": 10.0,
+    "median_raw_events": 10.0
+   }
+  },
+  "without_finish_signal_at_time_limit": 454,
+  "time_limit_rule": "duration_seconds >= 0.95 x agent_timeout"
+ }
+}

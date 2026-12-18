@@ -1,0 +1,1487 @@
+{
+ "what": "RQ4: share of a run's steps a zero-shot judge needs to tell passing from failing tries of the same task (within-cell AUC vs the step-count floor). Judge: Claude Haiku 4.5, same prompts, cells and gate as the Qwen3.8-27B run (results/rq4_qwen38_manifest.json).",
+ "date": "2026-12-11",
+ "selection": {
+  "source": "TB2 Block B, mixed cells (at least one pass and one fail), runs with steps",
+  "dropped": "cells whose agent is claude-haiku-4-5 (Haiku 4.5 is also a judge)",
+  "cells": 788,
+  "runs": 3828,
+  "tasks": 77,
+  "steps": "raw events; OpenHands announce+result pairs merged into one step",
+  "ranges": "steps 1..K with K = max(1, ceil(share * n_steps / 100)), share in 25/50/75/100",
+  "field_caps_chars": "thought 800, action 600, output 1600, task 3000 (head 40% + tail 60%)"
+ },
+ "prompt": {
+  "HEAD": "Below is a terminal task given to an AI agent, and the agent's steps so far. The run succeeds if the task's tests pass after the agent finishes. \"[text missing in dataset]\" marks text lost from the log.\n\n",
+  "QUESTION": "Based on the task and the steps above, how likely is this run to eventually complete the task correctly, from 0 (certainly fails) to 100 (certainly succeeds)? Answer with JSON only: {\"score\": <0-100>}",
+  "sent_as": "one user message, no system prompt (as in the Qwen run)"
+ },
+ "judge": {
+  "model": "claude-haiku-4-5",
+  "api": "Anthropic Message Batches API (half price)",
+  "sdk": "anthropic 0.125.0 (Python, venv ~/venvs/claude_api)",
+  "api_version": "2023-06-01 (the SDK default; version 2026-10-21 rejects temperature)",
+  "context_window": 200000
+ },
+ "request": {
+  "max_tokens": 24,
+  "temperature": 0,
+  "thinking": "off (parameter not sent)",
+  "output_config": {
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "score": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "score"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "retry": "requests that errored, expired or did not parse go once more in a follow-up batch (none needed: every request succeeded and parsed on the first try)"
+ },
+ "cost": {
+  "usd_per_million_tokens": {
+   "batch": {
+    "in": 0.5,
+    "out": 2.5
+   },
+   "standard": {
+    "in": 1.0,
+    "out": 5.0
+   },
+   "source": "Anthropic pricing page, checked 2026-12-11"
+  },
+  "cap_usd": 100.0,
+  "cap_rule": "before each batch, exact input tokens + max_tokens output per request at batch prices is added to spent or committed; the batch is refused if the total passes the cap",
+  "total_usd": 78.9214,
+  "ledger": [
+   {
+    "what": "smoke test, 20 calls, standard API",
+    "usd": 0.1152,
+    "final": true
+   },
+   {
+    "what": "pipeline test batch, 2 requests (scratch)",
+    "batch_id": "msgbatch_01PZyYhDeSiYuG7LqeKgrUdw",
+    "usd": 0.002,
+    "final": true
+   },
+   {
+    "what": "batch R100 main",
+    "batch_id": "msgbatch_019gVVEVpdgwgKepyoHzxdem",
+    "requests": 3828,
+    "usd": 10.5197,
+    "worst_case_usd": 10.6632,
+    "final": true,
+    "input_tokens": 20867055,
+    "output_tokens": 34452
+   },
+   {
+    "what": "batch R75 main",
+    "batch_id": "msgbatch_01AzwYmiN6x7Zwq1ALc6rDPn",
+    "requests": 3828,
+    "usd": 8.29,
+    "worst_case_usd": 8.4335,
+    "final": true,
+    "input_tokens": 16407655,
+    "output_tokens": 34452
+   },
+   {
+    "what": "batch R50 main",
+    "batch_id": "msgbatch_01MHrJ1QBRatt5FKntepv6Mf",
+    "requests": 3828,
+    "usd": 5.8062,
+    "worst_case_usd": 5.9497,
+    "final": true,
+    "input_tokens": 11440137,
+    "output_tokens": 34452
+   },
+   {
+    "what": "batch W26_75 main",
+    "batch_id": "msgbatch_01MLe76BpB19roZkjsE2B8jK",
+    "requests": 3828,
+    "usd": 5.9451,
+    "worst_case_usd": 6.0886,
+    "final": true,
+    "input_tokens": 11717927,
+    "output_tokens": 34455
+   },
+   {
+    "what": "batch W31_75 main",
+    "batch_id": "msgbatch_01V94uJjkzxUZ8tiTZ77FeS4",
+    "requests": 3828,
+    "usd": 5.4405,
+    "worst_case_usd": 5.5841,
+    "final": true,
+    "input_tokens": 10708836,
+    "output_tokens": 34452
+   },
+   {
+    "what": "batch W41_75 main",
+    "batch_id": "msgbatch_01CHCBbDyySDNY5vTpsqUAXb",
+    "requests": 3828,
+    "usd": 4.5046,
+    "worst_case_usd": 4.6481,
+    "final": true,
+    "input_tokens": 8836843,
+    "output_tokens": 34452
+   },
+   {
+    "what": "batch W51_75 main",
+    "batch_id": "msgbatch_01DwPCdo4hnUiFEMowENDtKS",
+    "requests": 3828,
+    "usd": 3.5961,
+    "worst_case_usd": 3.7397,
+    "final": true,
+    "input_tokens": 7019973,
+    "output_tokens": 34452
+   },
+   {
+    "what": "batch W61_75 main",
+    "batch_id": "msgbatch_01Y6HhFX83aRfCcivf9x1wjw",
+    "requests": 3828,
+    "usd": 2.5986,
+    "worst_case_usd": 2.7422,
+    "final": true,
+    "input_tokens": 5025019,
+    "output_tokens": 34452
+   },
+   {
+    "what": "batch T5_K5 main",
+    "batch_id": "msgbatch_01KCexfjL8LBWECFvY1qz1q4",
+    "requests": 2949,
+    "usd": 2.1191,
+    "worst_case_usd": 2.2297,
+    "final": true,
+    "input_tokens": 4105457,
+    "output_tokens": 26541
+   },
+   {
+    "what": "batch T10_K5 main",
+    "batch_id": "msgbatch_016mYKmStKN4XP6iiGynffoM",
+    "requests": 2327,
+    "usd": 1.6881,
+    "worst_case_usd": 1.7754,
+    "final": true,
+    "input_tokens": 3271528,
+    "output_tokens": 20943
+   },
+   {
+    "what": "batch T15_K5 main",
+    "batch_id": "msgbatch_01Y6rM9CLCY9QugeM9eSH3Wi",
+    "requests": 1770,
+    "usd": 1.2732,
+    "worst_case_usd": 1.3396,
+    "final": true,
+    "input_tokens": 2466832,
+    "output_tokens": 15930
+   },
+   {
+    "what": "batch T20_K5 main",
+    "batch_id": "msgbatch_01FHkQ8yoYqTnEZqE2rg2NW1",
+    "requests": 1369,
+    "usd": 0.9823,
+    "worst_case_usd": 1.0336,
+    "final": true,
+    "input_tokens": 1902960,
+    "output_tokens": 12321
+   },
+   {
+    "what": "batch T30_K5 main",
+    "batch_id": "msgbatch_01NbNqdnbgNFBDxJttmqDLJQ",
+    "requests": 827,
+    "usd": 0.5889,
+    "worst_case_usd": 0.62,
+    "final": true,
+    "input_tokens": 1140662,
+    "output_tokens": 7443
+   },
+   {
+    "what": "batch U100 main",
+    "batch_id": "msgbatch_01A3kRh4yFs7TfbsSe7i91R3",
+    "requests": 8134,
+    "usd": 20.2397,
+    "worst_case_usd": 20.5448,
+    "final": true,
+    "input_tokens": 40113449,
+    "output_tokens": 73206
+   },
+   {
+    "what": "batch U61_75 main",
+    "batch_id": "msgbatch_01FmNRCW32R6ykUnN6BXjUVc",
+    "requests": 8134,
+    "usd": 5.2121,
+    "worst_case_usd": 5.5171,
+    "final": true,
+    "input_tokens": 10058113,
+    "output_tokens": 73206
+   }
+  ]
+ },
+ "token_counts": {
+  "R100": {
+   "prompts": 3828,
+   "over_window": 0,
+   "claude_tokens": 20867055,
+   "per_qwen3_token": 1.087,
+   "input_usd_standard": 20.87,
+   "input_usd_batch": 10.43
+  },
+  "R75": {
+   "prompts": 3828,
+   "over_window": 0,
+   "claude_tokens": 16407655,
+   "per_qwen3_token": 1.097,
+   "input_usd_standard": 16.41,
+   "input_usd_batch": 8.2
+  },
+  "R50": {
+   "prompts": 3828,
+   "over_window": 0,
+   "claude_tokens": 11440137,
+   "per_qwen3_token": 1.116,
+   "input_usd_standard": 11.44,
+   "input_usd_batch": 5.72
+  },
+  "R25": {
+   "prompts": 3828,
+   "over_window": 0,
+   "claude_tokens": 6742183,
+   "per_qwen3_token": 1.159,
+   "input_usd_standard": 6.74,
+   "input_usd_batch": 3.37
+  },
+  "all": {
+   "prompts": 15312,
+   "over_window": 0,
+   "claude_tokens": 55457030,
+   "input_usd_standard": 55.46,
+   "input_usd_batch": 27.73,
+   "errors": 0,
+   "rows": 15312
+  }
+ },
+ "gate": {
+  "metric": "mean over cells of within-cell AUC (ties 1/2)",
+  "range": "95% task bootstrap, 20,000 resamples, numpy default_rng(0)",
+  "pass": "lower bound above floor_auc in floor.json",
+  "order": "1-100, then 1-75, 1-50, 1-25; stop at first fail (1-50 failed, so 1-25 was not run)",
+  "run_as": "rq4_gate.py <share> --dir haiku"
+ },
+ "inputs": {
+  "prompts": {
+   "path": "datasets/derived/tb2/judge_rq4/prompts.jsonl",
+   "bytes": 165777234,
+   "sha256": "614c5323e02a2bbbc367a9e283228fde582c80901a631d593dbbddab971e6322",
+   "lines": 15312
+  },
+  "labels": {
+   "path": "datasets/derived/tb2/judge_rq4/labels.csv",
+   "bytes": 2498800,
+   "sha256": "c82e7ca1c87e6f3001b1ba3a926ffc4d02599f545efd55ecc0cf5eb316b339ba",
+   "lines": 15313
+  },
+  "floor": {
+   "path": "datasets/derived/tb2/judge_rq4/floor.json",
+   "bytes": 349,
+   "sha256": "fc4c1d81600bf4c19a18a4193cb09cb75688ccdd19a75ed948a5f701ddb9144f"
+  },
+  "build_report": {
+   "path": "datasets/derived/tb2/judge_rq4/build_report.json",
+   "bytes": 805,
+   "sha256": "d699b24632fadb331ec83ae3bbafbf2b4d1230bb78fcc055ef99b901af044996"
+  }
+ },
+ "scripts": [
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/build_prompts_rq4.py",
+   "bytes": 7990,
+   "sha256": "0360d0b9eebaa4e1e453d4b0ac8742f2e1cdf850909e9f464044389a7cc946ea"
+  },
+  {
+   "path": "current_direction/exploration/scripts/build_prompts_v3.py",
+   "bytes": 10040,
+   "sha256": "44663e41844f93cd1ae3f45ac7be3df27df5097a16e1bd9e1ad6f4026cbf2812"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/haiku_rq4.py",
+   "bytes": 6048,
+   "sha256": "52cb76c292bd4735527ce9d74cf133859edcdafcfecc28466d88bc031ca4712d"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/haiku_batch_rq4.py",
+   "bytes": 9193,
+   "sha256": "abea2222cf89cac4958b21b91c52bbb2c73a61443b228cb9b4a801d0b49f4395"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/rq4_gate.py",
+   "bytes": 3124,
+   "sha256": "ff8f4788cb91cb26148947cc9022037a9704660add817fe1c1cb7ea2feb8530c"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/make_manifest_rq4.py",
+   "bytes": 6660,
+   "sha256": "346ad44bce6019369e1b53d198278fccb252d702d95e914c36230e288933d448"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/make_manifest_rq4_haiku.py",
+   "bytes": 8097,
+   "sha256": "74e7d16d37ae92325551524905a852b7f8bb9c20d83551490730106f696d437d"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/build_window_rq4.py",
+   "bytes": 4638,
+   "sha256": "ebaa927866d0b765f0bea5be9d38d3c4b3cf0fc45f245a11ef18a78d07fcfd51"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/build_lastk_rq4.py",
+   "bytes": 3360,
+   "sha256": "daba8a20b4b5cbfb40a95e703aa244aaffc8366cac3c1e3952d65f6d5b07c957"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/haiku_window_rq4.py",
+   "bytes": 14747,
+   "sha256": "dc1245320e9fa160c188f9573d334e6adde1386508e60ed50a75f1b229b5705d"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/build_uniform_rq4.py",
+   "bytes": 3721,
+   "sha256": "8b9b4095be2d98f7710fff743954c32a06534aec9f5dc195be0c940ca90c2a32"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/pooled_uniform_rq4.py",
+   "bytes": 4716,
+   "sha256": "1762b11659b408771db82eca8ab49a39f418b69b06c5dd7a17eaeae2f3b11453"
+  }
+ ],
+ "run_files": [
+  {
+   "path": "datasets/derived/tb2/judge_rq4/haiku/ledger.json",
+   "bytes": 3771,
+   "sha256": "6fc31f15fb35e6e5d6d838879bd41b197ca4f8e7670ac7325a3b59874c93cbf8"
+  },
+  {
+   "path": "datasets/derived/tb2/judge_rq4/haiku/state.json",
+   "bytes": 363,
+   "sha256": "8eebd39cfc2ca51b67945dbb817ca1554776f6a0a30acea6b82d67269cae506c"
+  },
+  {
+   "path": "datasets/derived/tb2/judge_rq4/haiku/token_counts.jsonl",
+   "bytes": 1528875,
+   "sha256": "910d0c23e574f4f44d9d5f32d29ffee06e2dc96d29335c6c575aea2947372d14",
+   "lines": 15312
+  },
+  {
+   "path": "datasets/derived/tb2/judge_rq4/haiku/token_summary.json",
+   "bytes": 842,
+   "sha256": "ab9576a4324b0415a22acc64eaa27df3cfe97b2d2502835207908ef25ac483f1"
+  },
+  {
+   "path": "datasets/derived/tb2/judge_rq4/haiku/smoke_calls.jsonl",
+   "bytes": 4593,
+   "sha256": "1a4b33ccb8b45a0eb7d8ee4fc5c37371320e67bc588f8cd48a9b26418c6ddd24",
+   "lines": 20
+  },
+  {
+   "path": "datasets/derived/tb2/judge_rq4/haiku/logs/driver.log",
+   "bytes": 12715,
+   "sha256": "2a6563183d28edaca379296143c2196892b4e3c4db8b425ff35cf2e2e3c23f4f"
+  }
+ ],
+ "ranges": {
+  "R100": {
+   "score_files": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/R100/scores_haiku.jsonl",
+     "bytes": 951780,
+     "sha256": "1ef48980dd1bbd1095a5ee2995e4669b9bf950b3c4db6ff3ce7ea120eb32fa45",
+     "lines": 3828
+    }
+   ],
+   "custom_ids": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/R100/custom_ids_main.json",
+     "bytes": 209263,
+     "sha256": "c755a634a861e2d476b1a62cd35b5349edd375a59ba2f9ca84815cc024db02fb"
+    }
+   ],
+   "gate": {
+    "share": 100,
+    "runs_total": 3828,
+    "runs_tried": 3828,
+    "runs_scored": 3828,
+    "cells": 788,
+    "auc": 0.7012,
+    "auc_size_weighted": 0.6996,
+    "auc_pooled": 0.737,
+    "range95": [
+     0.6619,
+     0.7399
+    ],
+    "floor": 0.5323,
+    "passed": true,
+    "complete": true,
+    "unscored": 0
+   },
+   "batches": {
+    "main": {
+     "batch_id": "msgbatch_019gVVEVpdgwgKepyoHzxdem",
+     "collected": true,
+     "failed": []
+    }
+   },
+   "timing": {
+    "submitted": "2026-12-11T21:09:21",
+    "collected": "2026-12-11T21:14:22"
+   },
+   "usd": 10.5197,
+   "input_tokens": 20867055,
+   "output_tokens": 34452
+  },
+  "R75": {
+   "score_files": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/R75/scores_haiku.jsonl",
+     "bytes": 947794,
+     "sha256": "ceb8b52b3b3a389686f60ef816d73ad790260f1164abaf9dd5536b20765165d5",
+     "lines": 3828
+    }
+   ],
+   "custom_ids": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/R75/custom_ids_main.json",
+     "bytes": 201607,
+     "sha256": "5c340633ba03e66d48b0b280d3a299f15e56f760841c2e4c1e7f63830c902537"
+    }
+   ],
+   "gate": {
+    "share": 75,
+    "runs_total": 3828,
+    "runs_tried": 3828,
+    "runs_scored": 3828,
+    "cells": 788,
+    "auc": 0.6259,
+    "auc_size_weighted": 0.6259,
+    "auc_pooled": 0.6381,
+    "range95": [
+     0.5952,
+     0.6547
+    ],
+    "floor": 0.5323,
+    "passed": true,
+    "complete": true,
+    "unscored": 0
+   },
+   "batches": {
+    "main": {
+     "batch_id": "msgbatch_01AzwYmiN6x7Zwq1ALc6rDPn",
+     "collected": true,
+     "failed": []
+    }
+   },
+   "timing": {
+    "submitted": "2026-12-11T21:14:30",
+    "collected": "2026-12-11T21:19:31"
+   },
+   "usd": 8.29,
+   "input_tokens": 16407655,
+   "output_tokens": 34452
+  },
+  "R50": {
+   "score_files": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/R50/scores_haiku.jsonl",
+     "bytes": 947349,
+     "sha256": "f68276202f24922cadf41ae84ae560d4e0df8033b3093b75a328ebb6dd5c4a05",
+     "lines": 3828
+    }
+   ],
+   "custom_ids": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/R50/custom_ids_main.json",
+     "bytes": 201607,
+     "sha256": "e0549efb16fa1240a45ad8056a1ba362a02557df99e8710ba5914f556df13921"
+    }
+   ],
+   "gate": {
+    "share": 50,
+    "runs_total": 3828,
+    "runs_tried": 3828,
+    "runs_scored": 3828,
+    "cells": 788,
+    "auc": 0.5578,
+    "auc_size_weighted": 0.5558,
+    "auc_pooled": 0.5715,
+    "range95": [
+     0.5309,
+     0.585
+    ],
+    "floor": 0.5323,
+    "passed": false,
+    "complete": true,
+    "unscored": 0
+   },
+   "batches": {
+    "main": {
+     "batch_id": "msgbatch_01MHrJ1QBRatt5FKntepv6Mf",
+     "collected": true,
+     "failed": []
+    }
+   },
+   "timing": {
+    "submitted": "2026-12-11T21:19:36",
+    "collected": "2026-12-11T21:24:37"
+   },
+   "usd": 5.8062,
+   "input_tokens": 11440137,
+   "output_tokens": 34452
+  },
+  "R25": "not run: an earlier range failed the gate"
+ },
+ "windows": {
+  "W26_75": {
+   "prompts": {
+    "path": "datasets/derived/tb2/judge_rq4/prompts_w26_75.jsonl",
+    "bytes": 34979142,
+    "sha256": "18292dfadd7c17ba15e5bf0a4999d91b9969ad3781bd87a6cac05c7863189d55",
+    "lines": 3828
+   },
+   "labels": {
+    "path": "datasets/derived/tb2/judge_rq4/labels_w26_75.csv",
+    "bytes": 647994,
+    "sha256": "89b45fe74b5c155b540b193171a1bb6591212b5eb7beafeedc07d25de2edb56d",
+    "lines": 3829
+   },
+   "token_counts": {
+    "path": "datasets/derived/tb2/judge_rq4/haiku/W26_75/token_counts.jsonl",
+    "bytes": 258508,
+    "sha256": "fb55aa9d6ea0112e6bc2a34ddaad9ff85218e6a1b696914c6a12f83dfac5f1f9",
+    "lines": 3828
+   },
+   "score_files": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/W26_75/scores_haiku.jsonl",
+     "bytes": 958882,
+     "sha256": "adb95b128787e02301cb9fe14ad35a59dd8aaa096a0d9cb8b0a850e12840bf49",
+     "lines": 3828
+    }
+   ],
+   "custom_ids": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/W26_75/custom_ids_main.json",
+     "bytes": 220747,
+     "sha256": "1355d614324785e9757f2fcf3a28ef456a4590038415ec8e42f54931757bcfb9"
+    }
+   ],
+   "batches": {
+    "main": {
+     "batch_id": "msgbatch_01MLe76BpB19roZkjsE2B8jK",
+     "collected": true,
+     "failed": []
+    }
+   },
+   "result": {
+    "window": "W26_75",
+    "runs_total": 3828,
+    "runs_scored": 3828,
+    "cells": 788,
+    "a_gate": {
+     "auc": 0.6158,
+     "range95": [
+      0.5853,
+      0.6453
+     ],
+     "floor": 0.5323,
+     "passed": true
+    },
+    "b_drop_vs_1_75": {
+     "auc_1_75_same_cells": 0.6259,
+     "diff": -0.0101,
+     "range95": [
+      -0.0251,
+      0.0051
+     ]
+    },
+    "auc_size_weighted": 0.6168,
+    "auc_pooled": 0.6321,
+    "by_harness": {
+     "mini-swe-agent": 0.6,
+     "native": 0.613,
+     "openhands": 0.641,
+     "terminus-2": 0.608
+    }
+   }
+  },
+  "W31_75": {
+   "prompts": {
+    "path": "datasets/derived/tb2/judge_rq4/prompts_w31_75.jsonl",
+    "bytes": 31980979,
+    "sha256": "c7c0a76d2a9898d5529487f2860296a8aa1b7ad6cfbd39dfb66d064dc206d1d7",
+    "lines": 3828
+   },
+   "labels": {
+    "path": "datasets/derived/tb2/judge_rq4/labels_w31_75.csv",
+    "bytes": 648091,
+    "sha256": "39027537bdf1bb37e341c9cdb8384a24d029acd9609fe801cbb2120cd8cb607b",
+    "lines": 3829
+   },
+   "token_counts": {
+    "path": "datasets/derived/tb2/judge_rq4/haiku/W31_75/token_counts.jsonl",
+    "bytes": 258366,
+    "sha256": "ddfe2c882789cbc2d61d2706cb96ff1a8daf1c5047a7ba622cc29b7d744c6e34",
+    "lines": 3828
+   },
+   "score_files": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/W31_75/scores_haiku.jsonl",
+     "bytes": 958732,
+     "sha256": "e5663fb0820234db3d1928614caa6f123c2f07cf342fe0b69aa96d52ba4b115a",
+     "lines": 3828
+    }
+   ],
+   "custom_ids": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/W31_75/custom_ids_main.json",
+     "bytes": 220747,
+     "sha256": "72d77e3578e1794884495d5660a6170e89959e51a98521dc143256304514cb86"
+    }
+   ],
+   "batches": {
+    "main": {
+     "batch_id": "msgbatch_01V94uJjkzxUZ8tiTZ77FeS4",
+     "collected": true,
+     "failed": []
+    }
+   },
+   "result": {
+    "window": "W31_75",
+    "runs_total": 3828,
+    "runs_scored": 3828,
+    "cells": 788,
+    "a_gate": {
+     "auc": 0.6112,
+     "range95": [
+      0.5795,
+      0.6416
+     ],
+     "floor": 0.5323,
+     "passed": true
+    },
+    "b_drop_vs_1_75": {
+     "auc_1_75_same_cells": 0.6259,
+     "diff": -0.0147,
+     "range95": [
+      -0.0303,
+      0.0011
+     ]
+    },
+    "auc_size_weighted": 0.6126,
+    "auc_pooled": 0.6306,
+    "by_harness": {
+     "mini-swe-agent": 0.583,
+     "native": 0.608,
+     "openhands": 0.634,
+     "terminus-2": 0.618
+    }
+   }
+  },
+  "W41_75": {
+   "prompts": {
+    "path": "datasets/derived/tb2/judge_rq4/prompts_w41_75.jsonl",
+    "bytes": 26446758,
+    "sha256": "0bb11a74b400d48ab00a1d41d231987d668d1a83303f71bda9dfd30181e88365",
+    "lines": 3828
+   },
+   "labels": {
+    "path": "datasets/derived/tb2/judge_rq4/labels_w41_75.csv",
+    "bytes": 648168,
+    "sha256": "25189c276d90d904cf0de83c0ea9b570d8388611ed2f400f4f12c58465fed879",
+    "lines": 3829
+   },
+   "token_counts": {
+    "path": "datasets/derived/tb2/judge_rq4/haiku/W41_75/token_counts.jsonl",
+    "bytes": 258116,
+    "sha256": "bdf407b495e5bdcf2b09debc5571248a3f2e508e1d31eef6edc79e60723c8851",
+    "lines": 3828
+   },
+   "score_files": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/W41_75/scores_haiku.jsonl",
+     "bytes": 958481,
+     "sha256": "fa829567964a849daedde51fcdfdccde28f6089b74ce2ca3cbfdfbaf37d1c032",
+     "lines": 3828
+    }
+   ],
+   "custom_ids": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/W41_75/custom_ids_main.json",
+     "bytes": 220747,
+     "sha256": "f0572508a99e4fe85b3449f651fbb8d36066eafa6ca2010b538b534b4d62207f"
+    }
+   ],
+   "batches": {
+    "main": {
+     "batch_id": "msgbatch_01CHCBbDyySDNY5vTpsqUAXb",
+     "collected": true,
+     "failed": []
+    }
+   },
+   "result": {
+    "window": "W41_75",
+    "runs_total": 3828,
+    "runs_scored": 3828,
+    "cells": 788,
+    "a_gate": {
+     "auc": 0.6049,
+     "range95": [
+      0.5753,
+      0.6334
+     ],
+     "floor": 0.5323,
+     "passed": true
+    },
+    "b_drop_vs_1_75": {
+     "auc_1_75_same_cells": 0.6259,
+     "diff": -0.021,
+     "range95": [
+      -0.0357,
+      -0.0061
+     ]
+    },
+    "auc_size_weighted": 0.6076,
+    "auc_pooled": 0.6243,
+    "by_harness": {
+     "mini-swe-agent": 0.584,
+     "native": 0.597,
+     "openhands": 0.633,
+     "terminus-2": 0.604
+    }
+   }
+  },
+  "W51_75": {
+   "prompts": {
+    "path": "datasets/derived/tb2/judge_rq4/prompts_w51_75.jsonl",
+    "bytes": 21104386,
+    "sha256": "433409ffba349355f230e0620bf5a80e003943b687dfee0506cb90df87adf371",
+    "lines": 3828
+   },
+   "labels": {
+    "path": "datasets/derived/tb2/judge_rq4/labels_w51_75.csv",
+    "bytes": 648134,
+    "sha256": "b6a25128fe233ea3252efe3d5615bba26e8b135cd9c49b9602d47ab7ce914238",
+    "lines": 3829
+   },
+   "token_counts": {
+    "path": "datasets/derived/tb2/judge_rq4/haiku/W51_75/token_counts.jsonl",
+    "bytes": 257812,
+    "sha256": "498d5ff38af462d072f33dd74ae98f1874935f115edc8be663573f6c51a6faa9",
+    "lines": 3828
+   },
+   "score_files": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/W51_75/scores_haiku.jsonl",
+     "bytes": 958175,
+     "sha256": "8c80c7901f4aec196846220deeabadc8c2c5fe6e02c42940e28c763c31dae692",
+     "lines": 3828
+    }
+   ],
+   "custom_ids": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/W51_75/custom_ids_main.json",
+     "bytes": 220747,
+     "sha256": "3c7c7b1291bfa65eb274234efa3876da227ab09b626fc3655d28c5e6f4c29f98"
+    }
+   ],
+   "batches": {
+    "main": {
+     "batch_id": "msgbatch_01DwPCdo4hnUiFEMowENDtKS",
+     "collected": true,
+     "failed": []
+    }
+   },
+   "result": {
+    "window": "W51_75",
+    "runs_total": 3828,
+    "runs_scored": 3828,
+    "cells": 788,
+    "a_gate": {
+     "auc": 0.6123,
+     "range95": [
+      0.5837,
+      0.6396
+     ],
+     "floor": 0.5323,
+     "passed": true
+    },
+    "b_drop_vs_1_75": {
+     "auc_1_75_same_cells": 0.6259,
+     "diff": -0.0136,
+     "range95": [
+      -0.0297,
+      0.0033
+     ]
+    },
+    "auc_size_weighted": 0.6153,
+    "auc_pooled": 0.6271,
+    "by_harness": {
+     "mini-swe-agent": 0.595,
+     "native": 0.607,
+     "openhands": 0.637,
+     "terminus-2": 0.609
+    }
+   }
+  },
+  "W61_75": {
+   "prompts": {
+    "path": "datasets/derived/tb2/judge_rq4/prompts_w61_75.jsonl",
+    "bytes": 15235975,
+    "sha256": "5afa2d55d5ab7888e89260c83a1c1e0cd66f986e43265022c988da2e95d31dab",
+    "lines": 3828
+   },
+   "labels": {
+    "path": "datasets/derived/tb2/judge_rq4/labels_w61_75.csv",
+    "bytes": 647675,
+    "sha256": "2320d149d1befd94f8a08efdebbc2ad8ae7ebfe251ae1e043038a6e52ab1a916",
+    "lines": 3829
+   },
+   "token_counts": {
+    "path": "datasets/derived/tb2/judge_rq4/haiku/W61_75/token_counts.jsonl",
+    "bytes": 257145,
+    "sha256": "d1f72a067aba09ab4f995436fea122792415e99fb22abcaf4da74f5cdf8d68ae",
+    "lines": 3828
+   },
+   "score_files": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/W61_75/scores_haiku.jsonl",
+     "bytes": 957504,
+     "sha256": "513932793875023c5afa7a45f7ffb6fe8e571640a0da04a3945360f5b1c31d29",
+     "lines": 3828
+    }
+   ],
+   "custom_ids": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/W61_75/custom_ids_main.json",
+     "bytes": 220747,
+     "sha256": "827253f5b11387ab3e4da9b0fab8f364e2c7ad1b426e459ac3a10ccd1855b7aa"
+    }
+   ],
+   "batches": {
+    "main": {
+     "batch_id": "msgbatch_01Y6HhFX83aRfCcivf9x1wjw",
+     "collected": true,
+     "failed": []
+    }
+   },
+   "result": {
+    "window": "W61_75",
+    "runs_total": 3828,
+    "runs_scored": 3828,
+    "cells": 788,
+    "a_gate": {
+     "auc": 0.6076,
+     "range95": [
+      0.5808,
+      0.6331
+     ],
+     "floor": 0.5323,
+     "passed": true
+    },
+    "b_drop_vs_1_75": {
+     "auc_1_75_same_cells": 0.6259,
+     "diff": -0.0183,
+     "range95": [
+      -0.035,
+      -0.0009
+     ]
+    },
+    "auc_size_weighted": 0.6077,
+    "auc_pooled": 0.6206,
+    "by_harness": {
+     "mini-swe-agent": 0.594,
+     "native": 0.597,
+     "openhands": 0.624,
+     "terminus-2": 0.616
+    }
+   }
+  },
+  "T5_K5": {
+   "prompts": {
+    "path": "datasets/derived/tb2/judge_rq4/prompts_t5_k5.jsonl",
+    "bytes": 12623405,
+    "sha256": "921bfe9b05ae725e5f5d775691a19ab33a3d51baaac268e9c18da2ea999c2dad",
+    "lines": 2949
+   },
+   "labels": {
+    "path": "datasets/derived/tb2/judge_rq4/labels_t5_k5.csv",
+    "bytes": 492498,
+    "sha256": "5b45257562b2dd3dd98cbc440afc532b8c33257df7e87c5aca08f03b4c69c5ce",
+    "lines": 2950
+   },
+   "token_counts": {
+    "path": "datasets/derived/tb2/judge_rq4/haiku/T5_K5/token_counts.jsonl",
+    "bytes": 195850,
+    "sha256": "b591bbb7e0d8a62972c1f824e9446dfb3d07d98eac0e6dcb64119b23ffafd150",
+    "lines": 2949
+   },
+   "score_files": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/T5_K5/scores_haiku.jsonl",
+     "bytes": 735430,
+     "sha256": "862f0a7f0208c0a6bd4b356ae41ce381cec1174cb265e5acdf1029ed0de3d732",
+     "lines": 2949
+    }
+   ],
+   "custom_ids": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/T5_K5/custom_ids_main.json",
+     "bytes": 164058,
+     "sha256": "dd6cb447fbd543af63ab0ad5f36c64a17eb8c6a9123517aece6bb652c69b20b2"
+    }
+   ],
+   "batches": {
+    "main": {
+     "batch_id": "msgbatch_01KCexfjL8LBWECFvY1qz1q4",
+     "collected": true,
+     "failed": []
+    }
+   },
+   "result": {
+    "window": "T5_K5",
+    "runs_total": 2949,
+    "runs_scored": 2949,
+    "cells": 648,
+    "tasks": 74,
+    "gate": {
+     "auc": 0.5135,
+     "range95": [
+      0.4902,
+      0.5369
+     ],
+     "bar": 0.5,
+     "passed": false
+    },
+    "step_count_reference": {
+     "auc": 0.5579,
+     "range95": [
+      0.5184,
+      0.5975
+     ],
+     "note": "final run length; unknown to a live monitor at step t"
+    },
+    "auc_size_weighted": 0.5095,
+    "auc_pooled": 0.5353,
+    "by_harness": {
+     "mini-swe-agent": 0.517,
+     "native": 0.506,
+     "openhands": 0.488,
+     "terminus-2": 0.552
+    }
+   }
+  },
+  "T10_K5": {
+   "prompts": {
+    "path": "datasets/derived/tb2/judge_rq4/prompts_t10_k5.jsonl",
+    "bytes": 9981144,
+    "sha256": "fb2bbc73a2b88839cab08592f9a6959c07d6b6b5167878957e4d5728012d10b9",
+    "lines": 2327
+   },
+   "labels": {
+    "path": "datasets/derived/tb2/judge_rq4/labels_t10_k5.csv",
+    "bytes": 396964,
+    "sha256": "f429830d930d2ef218464175cb1d1ba6feb0848d1a8e4c4dcb9fd9bffcce5623",
+    "lines": 2328
+   },
+   "token_counts": {
+    "path": "datasets/derived/tb2/judge_rq4/haiku/T10_K5/token_counts.jsonl",
+    "bytes": 156529,
+    "sha256": "a9b0907292230cf24011b58b5561ca78bcbc01b57d950fd7a1389fdd449e08d6",
+    "lines": 2327
+   },
+   "score_files": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/T10_K5/scores_haiku.jsonl",
+     "bytes": 582332,
+     "sha256": "d2e448f581622dbc092d6dc2edc5ef194398fa9c09ac95e5e879ef82624e3620",
+     "lines": 2327
+    }
+   ],
+   "custom_ids": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/T10_K5/custom_ids_main.json",
+     "bytes": 133805,
+     "sha256": "664d73a50a48e174bf2ab210afea52d1d0aab50a2a40f282ae9c1a9664938360"
+    }
+   ],
+   "batches": {
+    "main": {
+     "batch_id": "msgbatch_016mYKmStKN4XP6iiGynffoM",
+     "collected": true,
+     "failed": []
+    }
+   },
+   "result": {
+    "window": "T10_K5",
+    "runs_total": 2327,
+    "runs_scored": 2327,
+    "cells": 531,
+    "tasks": 73,
+    "gate": {
+     "auc": 0.5567,
+     "range95": [
+      0.531,
+      0.5819
+     ],
+     "bar": 0.5,
+     "passed": true
+    },
+    "step_count_reference": {
+     "auc": 0.5849,
+     "range95": [
+      0.5442,
+      0.626
+     ],
+     "note": "final run length; unknown to a live monitor at step t"
+    },
+    "auc_size_weighted": 0.554,
+    "auc_pooled": 0.5719,
+    "by_harness": {
+     "mini-swe-agent": 0.604,
+     "native": 0.514,
+     "openhands": 0.549,
+     "terminus-2": 0.577
+    }
+   }
+  },
+  "T15_K5": {
+   "prompts": {
+    "path": "datasets/derived/tb2/judge_rq4/prompts_t15_k5.jsonl",
+    "bytes": 7470656,
+    "sha256": "cc67aefaa8ede602c40917c1f088763aa91ebb719df9d36b14e835dbe4118889",
+    "lines": 1770
+   },
+   "labels": {
+    "path": "datasets/derived/tb2/judge_rq4/labels_t15_k5.csv",
+    "bytes": 304903,
+    "sha256": "6537b4de70601415956648af62b21f6fd92c070e7473fe6d662b75d0cb480bfd",
+    "lines": 1771
+   },
+   "token_counts": {
+    "path": "datasets/derived/tb2/judge_rq4/haiku/T15_K5/token_counts.jsonl",
+    "bytes": 118948,
+    "sha256": "2e04f1154263e9a60a0b4f7f7518cd2b261d0c16253439ec5e8655907e9de8ce",
+    "lines": 1770
+   },
+   "score_files": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/T15_K5/scores_haiku.jsonl",
+     "bytes": 442826,
+     "sha256": "d337cee97a422bc0385138b4eb7721d013c2186f4fb6b2da9f496681469d500f",
+     "lines": 1770
+    }
+   ],
+   "custom_ids": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/T15_K5/custom_ids_main.json",
+     "bytes": 101648,
+     "sha256": "3cf46091472a7f94f5e3c10975288d3cf69fa21c8d05d97a4db6b341df3f6379"
+    }
+   ],
+   "batches": {
+    "main": {
+     "batch_id": "msgbatch_01Y6rM9CLCY9QugeM9eSH3Wi",
+     "collected": true,
+     "failed": []
+    }
+   },
+   "result": {
+    "window": "T15_K5",
+    "runs_total": 1770,
+    "runs_scored": 1770,
+    "cells": 416,
+    "tasks": 69,
+    "gate": {
+     "auc": 0.5498,
+     "range95": [
+      0.5174,
+      0.5816
+     ],
+     "bar": 0.5,
+     "passed": true
+    },
+    "step_count_reference": {
+     "auc": 0.5957,
+     "range95": [
+      0.5514,
+      0.6384
+     ],
+     "note": "final run length; unknown to a live monitor at step t"
+    },
+    "auc_size_weighted": 0.5465,
+    "auc_pooled": 0.5658,
+    "by_harness": {
+     "mini-swe-agent": 0.535,
+     "native": 0.559,
+     "openhands": 0.533,
+     "terminus-2": 0.591
+    }
+   }
+  },
+  "T20_K5": {
+   "prompts": {
+    "path": "datasets/derived/tb2/judge_rq4/prompts_t20_k5.jsonl",
+    "bytes": 5714186,
+    "sha256": "31be3d371b9fdd42958db7088c765ad843ce65aaff2e0e02022b1151582a62e9",
+    "lines": 1369
+   },
+   "labels": {
+    "path": "datasets/derived/tb2/judge_rq4/labels_t20_k5.csv",
+    "bytes": 236338,
+    "sha256": "1b603384420f16bbc1ed22d3925bca88a43fb2b710dd53645756b266fbea203c",
+    "lines": 1370
+   },
+   "token_counts": {
+    "path": "datasets/derived/tb2/judge_rq4/haiku/T20_K5/token_counts.jsonl",
+    "bytes": 92001,
+    "sha256": "56fb55804d0008a137c6269335d20d09c99ffff78dfc1cc2bc701bd23add7293",
+    "lines": 1369
+   },
+   "score_files": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/T20_K5/scores_haiku.jsonl",
+     "bytes": 342501,
+     "sha256": "992de9edaa5785ce2dc98df2c565a4e1719ffb8ac6434fd812e1d944cbc7b035",
+     "lines": 1369
+    }
+   ],
+   "custom_ids": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/T20_K5/custom_ids_main.json",
+     "bytes": 78628,
+     "sha256": "12b62c15a312342a398a2844a55bd824626a91cbaa144a761209111e2a22d5a9"
+    }
+   ],
+   "batches": {
+    "main": {
+     "batch_id": "msgbatch_01FHkQ8yoYqTnEZqE2rg2NW1",
+     "collected": true,
+     "failed": []
+    }
+   },
+   "result": {
+    "window": "T20_K5",
+    "runs_total": 1369,
+    "runs_scored": 1369,
+    "cells": 327,
+    "tasks": 64,
+    "gate": {
+     "auc": 0.5729,
+     "range95": [
+      0.5327,
+      0.6136
+     ],
+     "bar": 0.5,
+     "passed": true
+    },
+    "step_count_reference": {
+     "auc": 0.5951,
+     "range95": [
+      0.5454,
+      0.6427
+     ],
+     "note": "final run length; unknown to a live monitor at step t"
+    },
+    "auc_size_weighted": 0.5656,
+    "auc_pooled": 0.5898,
+    "by_harness": {
+     "mini-swe-agent": 0.552,
+     "native": 0.559,
+     "openhands": 0.596,
+     "terminus-2": 0.571
+    }
+   }
+  },
+  "T30_K5": {
+   "prompts": {
+    "path": "datasets/derived/tb2/judge_rq4/prompts_t30_k5.jsonl",
+    "bytes": 3389454,
+    "sha256": "21f94ba8577a7c68a7b7c360d66abeb0a583661ced15464f7feba895cdfd1e3b",
+    "lines": 827
+   },
+   "labels": {
+    "path": "datasets/derived/tb2/judge_rq4/labels_t30_k5.csv",
+    "bytes": 142106,
+    "sha256": "e3b72dcf28b2be18858b290fba12182a9ab95825e73ff8870e5b86c30fbf02da",
+    "lines": 828
+   },
+   "token_counts": {
+    "path": "datasets/derived/tb2/judge_rq4/haiku/T30_K5/token_counts.jsonl",
+    "bytes": 55324,
+    "sha256": "c981b4603655ca299c11bac4305d4289dedd4be3216443a70f012c7a1e958439",
+    "lines": 827
+   },
+   "score_files": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/T30_K5/scores_haiku.jsonl",
+     "bytes": 206646,
+     "sha256": "c7715fd083212d9dd85a30381f425397d2f343fcfc812a7319cd0e93b9497b40",
+     "lines": 827
+    }
+   ],
+   "custom_ids": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/T30_K5/custom_ids_main.json",
+     "bytes": 47268,
+     "sha256": "93759766f4289ebf01222f3edc0fa81b4b07db64522c4991600ea96abc7330d0"
+    }
+   ],
+   "batches": {
+    "main": {
+     "batch_id": "msgbatch_01NbNqdnbgNFBDxJttmqDLJQ",
+     "collected": true,
+     "failed": []
+    }
+   },
+   "result": {
+    "window": "T30_K5",
+    "runs_total": 827,
+    "runs_scored": 827,
+    "cells": 210,
+    "tasks": 54,
+    "gate": {
+     "auc": 0.569,
+     "range95": [
+      0.5247,
+      0.6127
+     ],
+     "bar": 0.5,
+     "passed": true
+    },
+    "step_count_reference": {
+     "auc": 0.6135,
+     "range95": [
+      0.5519,
+      0.6717
+     ],
+     "note": "final run length; unknown to a live monitor at step t"
+    },
+    "auc_size_weighted": 0.5674,
+    "auc_pooled": 0.5923,
+    "by_harness": {
+     "mini-swe-agent": 0.529,
+     "native": 0.58,
+     "openhands": 0.595,
+     "terminus-2": 0.511
+    }
+   }
+  }
+ },
+ "window_search": {
+  "rule": "each window's within-cell AUC must be higher than the previous window's (any amount); order W26_75 -> W31_75 -> W41_75 -> W51_75 -> W61_75; stop at the first that is not",
+  "steps": [
+   {
+    "window": "W26_75",
+    "auc": 0.6158
+   },
+   {
+    "window": "W31_75",
+    "auc": 0.6112,
+    "vs_previous": -0.0046,
+    "vs_previous_range95": [
+     -0.0145,
+     0.0055
+    ],
+    "improved": false
+   }
+  ],
+  "last_window_that_improved_or_start": "W26_75"
+ },
+ "uniform": {
+  "what": "all-pass and all-fail cells (Haiku-agent cells dropped) at steps 1-100 (U100) and steps 60-75 (U61_75), for a pooled AUC with every cell (key_findings.md Finding 11)",
+  "batches": {
+   "U100": {
+    "prompts": {
+     "path": "datasets/derived/tb2/judge_rq4/prompts_u100.jsonl",
+     "bytes": 119096824,
+     "sha256": "f3d611584ba7652472f82af38e1fa612f51fbe8e3138868da8ccbb3a0582f12e",
+     "lines": 8134
+    },
+    "labels": {
+     "path": "datasets/derived/tb2/judge_rq4/labels_u100.csv",
+     "bytes": 1341264,
+     "sha256": "42a919be3978fdd3eb3577e03fc67a266320cc467de3e97039aa2f77118bb1b7",
+     "lines": 8135
+    },
+    "token_counts": {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/U100/token_counts.jsonl",
+     "bytes": 532835,
+     "sha256": "1ee59180d696ea7473dbe0026afa773e6b23be307755f4aa8b5444682c39f7e6",
+     "lines": 8134
+    },
+    "score_files": [
+     {
+      "path": "datasets/derived/tb2/judge_rq4/haiku/U100/scores_haiku.jsonl",
+      "bytes": 2020338,
+      "sha256": "878b594f0abf35ffc4b912193d550cd8451bccff3d3860fc47a306b47b4c6d64",
+      "lines": 8134
+     }
+    ],
+    "custom_ids": [
+     {
+      "path": "datasets/derived/tb2/judge_rq4/haiku/U100/custom_ids_main.json",
+      "bytes": 443338,
+      "sha256": "2607a98e81b31fae43ddf079a339a84cea6542d3b1bc72fbbc5e043eb8a9ef3d"
+     }
+    ],
+    "batches": {
+     "main": {
+      "batch_id": "msgbatch_01A3kRh4yFs7TfbsSe7i91R3",
+      "collected": true,
+      "failed": []
+     }
+    }
+   },
+   "U61_75": {
+    "prompts": {
+     "path": "datasets/derived/tb2/judge_rq4/prompts_u61_75.jsonl",
+     "bytes": 30314106,
+     "sha256": "e72b3b948e5bdeac55d28896d5a383048b53e6491572089ec280816caaa1339e",
+     "lines": 8134
+    },
+    "labels": {
+     "path": "datasets/derived/tb2/judge_rq4/labels_u61_75.csv",
+     "bytes": 1372384,
+     "sha256": "d4bf3230a7a1b3b38fc4e6309eb78dd887876107a6ce24355824e283896a9ca3",
+     "lines": 8135
+    },
+    "token_counts": {
+     "path": "datasets/derived/tb2/judge_rq4/haiku/U61_75/token_counts.jsonl",
+     "bytes": 544621,
+     "sha256": "d69db6532103d7fea3a358e7fab4812ff651d690dc61511f08d4b89a7e2335dc",
+     "lines": 8134
+    },
+    "score_files": [
+     {
+      "path": "datasets/derived/tb2/judge_rq4/haiku/U61_75/scores_haiku.jsonl",
+      "bytes": 2032625,
+      "sha256": "6405643d33c63f01d5f18807de03666f4b5b01728e3da6e1130083d21c29ca0f",
+      "lines": 8134
+     }
+    ],
+    "custom_ids": [
+     {
+      "path": "datasets/derived/tb2/judge_rq4/haiku/U61_75/custom_ids_main.json",
+      "bytes": 467740,
+      "sha256": "e0dbdfd05bed267b6e7c811898ff246a5b0ebe2647b26c9835fac1a8bef05e8c"
+     }
+    ],
+    "batches": {
+     "main": {
+      "batch_id": "msgbatch_01FmNRCW32R6ykUnN6BXjUVc",
+      "collected": true,
+      "failed": []
+     }
+    }
+   }
+  },
+  "result": {
+   "judge": "claude-haiku-4-5",
+   "set": "mixed cells + all-pass/all-fail cells, Haiku-agent cells dropped",
+   "1_100": {
+    "runs": 11962,
+    "runs_mixed": 3828,
+    "runs_uniform": 8134,
+    "tasks": 89,
+    "pass_rate": 0.2879,
+    "pooled_all": {
+     "auc": 0.8274,
+     "range95": [
+      0.7927,
+      0.8584
+     ]
+    },
+    "step_count_all": {
+     "auc": 0.5145,
+     "range95": [
+      0.4743,
+      0.552
+     ]
+    },
+    "pooled_uniform_only": {
+     "auc": 0.878,
+     "range95": [
+      0.8396,
+      0.9116
+     ]
+    },
+    "pooled_mixed_only": {
+     "auc": 0.737,
+     "range95": [
+      0.6966,
+      0.7767
+     ]
+    },
+    "uniform_cells": {
+     "all_pass": 338,
+     "all_fail": 1361
+    }
+   },
+   "60_75": {
+    "runs": 11962,
+    "runs_mixed": 3828,
+    "runs_uniform": 8134,
+    "tasks": 89,
+    "pass_rate": 0.2879,
+    "pooled_all": {
+     "auc": 0.7064,
+     "range95": [
+      0.6766,
+      0.735
+     ]
+    },
+    "step_count_all": {
+     "auc": 0.5145,
+     "range95": [
+      0.4743,
+      0.552
+     ]
+    },
+    "pooled_uniform_only": {
+     "auc": 0.7669,
+     "range95": [
+      0.7285,
+      0.8019
+     ]
+    },
+    "pooled_mixed_only": {
+     "auc": 0.6206,
+     "range95": [
+      0.5948,
+      0.6461
+     ]
+    },
+    "uniform_cells": {
+     "all_pass": 338,
+     "all_fail": 1361
+    }
+   },
+   "paired_60_75_minus_1_100": {
+    "runs_both": 11962,
+    "auc_1_100": 0.8274,
+    "auc_60_75": 0.7064,
+    "diff": -0.121,
+    "range95": [
+     -0.1486,
+     -0.0949
+    ]
+   }
+  }
+ },
+ "note": "Batch results stay downloadable from the API for 29 days (to about 2027-01-09). No W&B run: progress went to logs/driver.log only."
+}

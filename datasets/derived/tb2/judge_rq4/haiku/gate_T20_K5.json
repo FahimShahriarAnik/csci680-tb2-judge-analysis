@@ -1,0 +1,32 @@
+{
+ "window": "T20_K5",
+ "runs_total": 1369,
+ "runs_scored": 1369,
+ "cells": 327,
+ "tasks": 64,
+ "gate": {
+  "auc": 0.5729,
+  "range95": [
+   0.5327,
+   0.6136
+  ],
+  "bar": 0.5,
+  "passed": true
+ },
+ "step_count_reference": {
+  "auc": 0.5951,
+  "range95": [
+   0.5454,
+   0.6427
+  ],
+  "note": "final run length; unknown to a live monitor at step t"
+ },
+ "auc_size_weighted": 0.5656,
+ "auc_pooled": 0.5898,
+ "by_harness": {
+  "mini-swe-agent": 0.552,
+  "native": 0.559,
+  "openhands": 0.596,
+  "terminus-2": 0.571
+ }
+}

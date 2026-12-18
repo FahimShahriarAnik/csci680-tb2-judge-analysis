@@ -1,0 +1,6 @@
+The files under datasets/derived/tb2/ are derived from the Terminal-Bench 2.0 agent trajectories published on
+Hugging Face as yoonholee/terminalbench-trajectories, licensed under the Apache License 2.0
+(https://www.apache.org/licenses/LICENSE-2.0). We kept run ids, agent model, task, harness, pass/fail labels and
+step counts, and added our judges' scores. No trajectory text is redistributed here.
+
+Terminal-Bench 2.0: Merrill et al., 2026.

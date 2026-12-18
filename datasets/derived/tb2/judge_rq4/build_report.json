@@ -1,0 +1,50 @@
+{
+ "runs_mixed_all": 4396,
+ "cells_mixed_all": 906,
+ "runs": 3828,
+ "cells": 788,
+ "tasks": 77,
+ "prompts": 15312,
+ "steps_median_by_harness": {
+  "mini-swe-agent": 15.0,
+  "native": 19.0,
+  "openhands": 25.0,
+  "terminus-2": 10.0
+ },
+ "raw_events_median_by_harness": {
+  "mini-swe-agent": 15.0,
+  "native": 19.0,
+  "openhands": 49.0,
+  "terminus-2": 10.0
+ },
+ "qwen3_tokens": {
+  "25": {
+   "median": 1064,
+   "p98": 5903,
+   "max": 39407,
+   "over_32k": 1,
+   "total_M": 5.8
+  },
+  "50": {
+   "median": 1737,
+   "p98": 11297,
+   "max": 70036,
+   "over_32k": 9,
+   "total_M": 10.2
+  },
+  "75": {
+   "median": 2461,
+   "p98": 17210,
+   "max": 113833,
+   "over_32k": 19,
+   "total_M": 15.0
+  },
+  "100": {
+   "median": 3063,
+   "p98": 23656,
+   "max": 157600,
+   "over_32k": 38,
+   "total_M": 19.2
+  }
+ }
+}

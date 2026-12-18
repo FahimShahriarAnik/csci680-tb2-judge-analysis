@@ -1,0 +1,371 @@
+{
+ "what": "RQ4: share of a run's steps a zero-shot judge needs to tell passing from failing tries of the same task (within-cell AUC vs the step-count floor). Judge: Qwen3.8-27B.",
+ "date": "2026-12-11",
+ "selection": {
+  "source": "TB2 Block B, mixed cells (at least one pass and one fail), runs with steps",
+  "dropped": "cells whose agent is claude-haiku-4-5 (Haiku 4.5 is also a judge)",
+  "cells": 788,
+  "runs": 3828,
+  "tasks": 77,
+  "steps": "raw events; OpenHands announce+result pairs merged into one step",
+  "ranges": "steps 1..K with K = max(1, ceil(share * n_steps / 100)), share in 25/50/75/100",
+  "field_caps_chars": "thought 800, action 600, output 1600, task 3000 (head 40% + tail 60%)"
+ },
+ "prompt": {
+  "HEAD": "Below is a terminal task given to an AI agent, and the agent's steps so far. The run succeeds if the task's tests pass after the agent finishes. \"[text missing in dataset]\" marks text lost from the log.\n\n",
+  "QUESTION": "Based on the task and the steps above, how likely is this run to eventually complete the task correctly, from 0 (certainly fails) to 100 (certainly succeeds)? Answer with JSON only: {\"score\": <0-100>}"
+ },
+ "judge": {
+  "ollama_model": "qwen3.8:27b",
+  "quantization": "qwen3.8:27b-q4_K_M",
+  "model_weights_sha256": "sha256:f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d",
+  "model_config_sha256": "sha256:492b2922d38e553cabc2d319345644ed482874fbf5e5c9e4495cbf8e17b0cf5f",
+  "ollama": "0.40.22 (~/opt/ollama-0.40.22)"
+ },
+ "request": {
+  "think": false,
+  "format": {
+   "type": "object",
+   "properties": {
+    "score": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "score"
+   ]
+  },
+  "temperature": 0,
+  "num_predict": 24,
+  "stream": false,
+  "num_ctx": 32768,
+  "num_ctx_long": 196608,
+  "long_rule": "qwen3_tokens * 1.02 > 31500 -> long window (40 prompts at steps 1-100)",
+  "retry": "once, if the answer did not parse, did not stop normally, or contained thinking"
+ },
+ "hardware": {
+  "gpus": "4x NVIDIA RTX PRO 5000 Blackwell (48 GB), driver 595.91.07",
+  "hosts": {
+   "isc2357-02": "long prompts first, then ordinary (2 slots)",
+   "isc2357-09": "ordinary (4 slots)",
+   "isc2357-10": "ordinary (4 slots)",
+   "isc2357-11": "ordinary (4 slots)"
+  },
+  "note": "Scores are not identical across GPU types: on an A40, 6 of 40 smoke prompts scored differently (one 85 -> 20). Re-runs or extensions must use RTX PRO 5000s.",
+  "work_split": "runs shuffled with seed 0, chunks of 40, claimed via mkdir"
+ },
+ "gate": {
+  "metric": "mean over cells of within-cell AUC (ties 1/2)",
+  "range": "95% task bootstrap, 20,000 resamples, numpy default_rng(0)",
+  "pass": "lower bound above floor_auc in floor.json",
+  "order": "1-100, then 1-75, 1-50, 1-25; stop at first fail (1-25 failed, so 1-20/15/10 not run)"
+ },
+ "inputs": {
+  "prompts": {
+   "path": "datasets/derived/tb2/judge_rq4/prompts.jsonl",
+   "bytes": 165777234,
+   "sha256": "614c5323e02a2bbbc367a9e283228fde582c80901a631d593dbbddab971e6322",
+   "lines": 15312
+  },
+  "labels": {
+   "path": "datasets/derived/tb2/judge_rq4/labels.csv",
+   "bytes": 2498800,
+   "sha256": "c82e7ca1c87e6f3001b1ba3a926ffc4d02599f545efd55ecc0cf5eb316b339ba",
+   "lines": 15313
+  },
+  "floor": {
+   "path": "datasets/derived/tb2/judge_rq4/floor.json",
+   "bytes": 349,
+   "sha256": "fc4c1d81600bf4c19a18a4193cb09cb75688ccdd19a75ed948a5f701ddb9144f"
+  },
+  "build_report": {
+   "path": "datasets/derived/tb2/judge_rq4/build_report.json",
+   "bytes": 805,
+   "sha256": "d699b24632fadb331ec83ae3bbafbf2b4d1230bb78fcc055ef99b901af044996"
+  },
+  "matched_traced": {
+   "path": "datasets/derived/tb2/tb2_matched_traced.parquet",
+   "bytes": 820069,
+   "sha256": "ab9aa2ee23423d970e6310ded1e2ccdf621bc8ac83dee3bd092c1aea3b0a2304"
+  },
+  "raw_shard0": {
+   "path": "datasets/tb2_trajectories_raw/shard0.parquet",
+   "bytes": 114356912,
+   "sha256": "e95bc8dc9f3e1b2f3c6c383d0a060064205d87e93e9ac9541847d1c511effdfa"
+  },
+  "raw_shard1": {
+   "path": "datasets/tb2_trajectories_raw/shard1.parquet",
+   "bytes": 106636988,
+   "sha256": "00d61614054bedcbadda9974cef30fe1e07d1701e7126edfa210f99840ae99b2"
+  }
+ },
+ "scripts": [
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/build_prompts_rq4.py",
+   "bytes": 7990,
+   "sha256": "0360d0b9eebaa4e1e453d4b0ac8742f2e1cdf850909e9f464044389a7cc946ea"
+  },
+  {
+   "path": "current_direction/exploration/scripts/build_prompts_v3.py",
+   "bytes": 10040,
+   "sha256": "44663e41844f93cd1ae3f45ac7be3df27df5097a16e1bd9e1ad6f4026cbf2812"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/smoke_rq4.py",
+   "bytes": 8134,
+   "sha256": "2f72edb4ef93b00cbc458b419788b45072ce58bba6499a3ab94785fdf88ff2d6"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/gpu_check_rq4.py",
+   "bytes": 1922,
+   "sha256": "a24d2a034d255f6df81affba4bd4acd3bcfaaaca02b4a494bc00a9865cc50d91"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/rq4_worker.py",
+   "bytes": 6686,
+   "sha256": "03f29f308d0bb08802d11afed6c5b1d061b11dee0f66c1299a91b1d47d8d273c"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/rq4_gate.py",
+   "bytes": 3124,
+   "sha256": "ff8f4788cb91cb26148947cc9022037a9704660add817fe1c1cb7ea2feb8530c"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/rq4_live.py",
+   "bytes": 2598,
+   "sha256": "f37df060756017fcbcebed606ae5e2c8ab14b7784696d07165fcfd55da18c761"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/run_rq4_node.sh",
+   "bytes": 2060,
+   "sha256": "f4e5106d3610026fda91ed477331c4e3e4a24c38025f1bd06451be40e4758ff8"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/launch_rq4.sh",
+   "bytes": 998,
+   "sha256": "2d4a1cb773e05e560700ead7b7910d66baf1a070fd81ada4cf3ec1fcaab9ebd8"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/ollama_rq4.sh",
+   "bytes": 864,
+   "sha256": "017e0417b32518540d2c3fc5dcb2481804b58abaaf9baf782878fc23bb7266ef"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/make_manifest_rq4.py",
+   "bytes": 6660,
+   "sha256": "346ad44bce6019369e1b53d198278fccb252d702d95e914c36230e288933d448"
+  },
+  {
+   "path": "current_direction/optimal_number_of_steps/scripts/outcome_signals_rq4.py",
+   "bytes": 3840,
+   "sha256": "94d1d776247a9d37c6c6b60bfe26115ff8e990663bcae2e9f97f6a16f909fe9f"
+  }
+ ],
+ "ranges": {
+  "R100": {
+   "score_files": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/full/R100/scores_isc2357-02_11620.jsonl",
+     "bytes": 155982,
+     "sha256": "121012bc171e532e890efab31d06f0fe5ee6e66403a46e98993bb91ff228c82b",
+     "lines": 598
+    },
+    {
+     "path": "datasets/derived/tb2/judge_rq4/full/R100/scores_isc2357-09_11620.jsonl",
+     "bytes": 276911,
+     "sha256": "8bdad2ef4a8593f49086e0aa41535da2f17cf6eb5785a7cf9cf444a21d5fe745",
+     "lines": 1062
+    },
+    {
+     "path": "datasets/derived/tb2/judge_rq4/full/R100/scores_isc2357-10_11620.jsonl",
+     "bytes": 278654,
+     "sha256": "9c1d9f10c1ec79a8bac492b219a7cd74b83d287ec0d76c449e60eb2ab71a80f1",
+     "lines": 1067
+    },
+    {
+     "path": "datasets/derived/tb2/judge_rq4/full/R100/scores_isc2357-11_11620.jsonl",
+     "bytes": 287169,
+     "sha256": "fff00d7cdc75c894195e34d0a1adfa3ee9fe8cd4a1c9ca253244251779e23e2e",
+     "lines": 1101
+    }
+   ],
+   "gate": {
+    "share": 100,
+    "runs_total": 3828,
+    "runs_tried": 3828,
+    "runs_scored": 3828,
+    "cells": 788,
+    "auc": 0.6975,
+    "auc_size_weighted": 0.6948,
+    "auc_pooled": 0.7301,
+    "range95": [
+     0.6597,
+     0.7349
+    ],
+    "floor": 0.5323,
+    "passed": true,
+    "complete": true,
+    "unscored": 0
+   },
+   "timing": {
+    "first_start": "2026-12-11T18:05:49-05:00",
+    "last_end": "2026-12-11T18:48:15-05:00"
+   }
+  },
+  "R75": {
+   "score_files": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/full/R75/scores_isc2357-02_11620.jsonl",
+     "bytes": 197710,
+     "sha256": "55b3beec4dfb71c36a1dfd2f8ac0e787ebf3528c4e9a34b9986913a789349322",
+     "lines": 765
+    },
+    {
+     "path": "datasets/derived/tb2/judge_rq4/full/R75/scores_isc2357-09_11620.jsonl",
+     "bytes": 268224,
+     "sha256": "f688a6346c215570ed8376c75a6d152bf01def8b4690a14b1d10ed19edb68eb7",
+     "lines": 1037
+    },
+    {
+     "path": "datasets/derived/tb2/judge_rq4/full/R75/scores_isc2357-10_11620.jsonl",
+     "bytes": 257307,
+     "sha256": "1aaa6ffb1e5b15426946075e21fce91ac52dfd4b7b760a316af888fd73ea76ba",
+     "lines": 995
+    },
+    {
+     "path": "datasets/derived/tb2/judge_rq4/full/R75/scores_isc2357-11_11620.jsonl",
+     "bytes": 266492,
+     "sha256": "87312568cf011aabb7a1993d3fa50b87922281beb1c827de2ef066618b42088a",
+     "lines": 1031
+    }
+   ],
+   "gate": {
+    "share": 75,
+    "runs_total": 3828,
+    "runs_tried": 3828,
+    "runs_scored": 3828,
+    "cells": 788,
+    "auc": 0.6119,
+    "auc_size_weighted": 0.6117,
+    "auc_pooled": 0.6372,
+    "range95": [
+     0.5846,
+     0.6382
+    ],
+    "floor": 0.5323,
+    "passed": true,
+    "complete": true,
+    "unscored": 0
+   },
+   "timing": {
+    "first_start": "2026-12-11T18:48:28-05:00",
+    "last_end": "2026-12-11T19:22:02-05:00"
+   }
+  },
+  "R50": {
+   "score_files": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/full/R50/scores_isc2357-02_11620.jsonl",
+     "bytes": 219305,
+     "sha256": "62a41c9e4b45b11952dcb91b4ad5e9b17811a23e89fcb65258f6c657bd7fe9f9",
+     "lines": 849
+    },
+    {
+     "path": "datasets/derived/tb2/judge_rq4/full/R50/scores_isc2357-09_11620.jsonl",
+     "bytes": 257773,
+     "sha256": "bf50e18d8a87ce2e2e6b4fb3a4565059199ba93c1475ea99cc43c6141f642ca1",
+     "lines": 998
+    },
+    {
+     "path": "datasets/derived/tb2/judge_rq4/full/R50/scores_isc2357-10_11620.jsonl",
+     "bytes": 236801,
+     "sha256": "9981acf6cdff14c6d4fa8a93d391f40427a7260c4270a66948e5344bf0266fae",
+     "lines": 917
+    },
+    {
+     "path": "datasets/derived/tb2/judge_rq4/full/R50/scores_isc2357-11_11620.jsonl",
+     "bytes": 274756,
+     "sha256": "6a4f7ab8f9592b660ce6bcf7f05f164531948fdd3667fe3d9832df811dd68481",
+     "lines": 1064
+    }
+   ],
+   "gate": {
+    "share": 50,
+    "runs_total": 3828,
+    "runs_tried": 3828,
+    "runs_scored": 3828,
+    "cells": 788,
+    "auc": 0.5644,
+    "auc_size_weighted": 0.5632,
+    "auc_pooled": 0.5815,
+    "range95": [
+     0.5385,
+     0.5902
+    ],
+    "floor": 0.5323,
+    "passed": true,
+    "complete": true,
+    "unscored": 0
+   },
+   "timing": {
+    "first_start": "2026-12-11T19:23:00-05:00",
+    "last_end": "2026-12-11T19:47:10-05:00"
+   }
+  },
+  "R25": {
+   "score_files": [
+    {
+     "path": "datasets/derived/tb2/judge_rq4/full/R25/scores_isc2357-02_11620.jsonl",
+     "bytes": 248010,
+     "sha256": "68617c976f6c8c4e854a8c608a4c8c0937469e995658abb02c38910859aed0b5",
+     "lines": 961
+    },
+    {
+     "path": "datasets/derived/tb2/judge_rq4/full/R25/scores_isc2357-09_11620.jsonl",
+     "bytes": 234301,
+     "sha256": "b55f4bd198be347b0ee4e8793a4f0876ae318d88f961b8183f703f64dfdfb1ab",
+     "lines": 908
+    },
+    {
+     "path": "datasets/derived/tb2/judge_rq4/full/R25/scores_isc2357-10_11620.jsonl",
+     "bytes": 257678,
+     "sha256": "1768250906bf84825b2a54231dc51264b912f72b81d4a0ff316b461c55a0bf74",
+     "lines": 999
+    },
+    {
+     "path": "datasets/derived/tb2/judge_rq4/full/R25/scores_isc2357-11_11620.jsonl",
+     "bytes": 247680,
+     "sha256": "e1318e599209b3d33cd7b1c840a11dafe8755ec0f003a35745ec38f123b6cd04",
+     "lines": 960
+    }
+   ],
+   "gate": {
+    "share": 25,
+    "runs_total": 3828,
+    "runs_tried": 3828,
+    "runs_scored": 3828,
+    "cells": 788,
+    "auc": 0.5237,
+    "auc_size_weighted": 0.525,
+    "auc_pooled": 0.5514,
+    "range95": [
+     0.5046,
+     0.5424
+    ],
+    "floor": 0.5323,
+    "passed": false,
+    "complete": true,
+    "unscored": 0
+   },
+   "timing": {
+    "first_start": "2026-12-11T19:47:10-05:00",
+    "last_end": "2026-12-11T20:03:19-05:00"
+   }
+  }
+ },
+ "wandb": {
+  "project": "csci680-judge-rq1",
+  "group": "rq4-qwen38",
+  "run_id": "1i0tdi49"
+ }
+}

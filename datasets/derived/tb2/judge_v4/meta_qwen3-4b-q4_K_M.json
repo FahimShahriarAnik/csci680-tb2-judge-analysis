@@ -1,0 +1,20 @@
+{
+ "model": "qwen3:4b-q4_K_M",
+ "plan": "full",
+ "rep": 1,
+ "tag": "qwen3-4b-q4_K_M",
+ "digest": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0",
+ "ollama": "0.32.6",
+ "node": "isc2357-10",
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell",
+ "num_ctx": 8192,
+ "prompt_hash": "f649e73a530a",
+ "smoke_n": 100,
+ "smoke_step": 34,
+ "started": "2026-12-04 18:43:58",
+ "planned_calls": 22636,
+ "status": "finished",
+ "finished": "2026-12-04 20:09:51",
+ "new_calls": 22636,
+ "minutes": 85.9
+}

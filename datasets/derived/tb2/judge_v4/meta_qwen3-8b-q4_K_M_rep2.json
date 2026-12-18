@@ -1,0 +1,20 @@
+{
+ "model": "qwen3:8b-q4_K_M",
+ "plan": "full",
+ "rep": 2,
+ "tag": "qwen3-8b-q4_K_M_rep2",
+ "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+ "ollama": "0.32.9",
+ "node": "isc2358-13",
+ "gpu": "NVIDIA RTX 5000 Ada Generation",
+ "num_ctx": 8192,
+ "prompt_hash": "f649e73a530a",
+ "smoke_n": 100,
+ "smoke_step": 34,
+ "started": "2026-12-04 16:12:41",
+ "planned_calls": 22636,
+ "status": "finished",
+ "finished": "2026-12-04 18:07:18",
+ "new_calls": 22636,
+ "minutes": 114.6
+}

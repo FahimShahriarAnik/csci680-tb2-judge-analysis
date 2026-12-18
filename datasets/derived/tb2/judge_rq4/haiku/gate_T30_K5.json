@@ -1,0 +1,32 @@
+{
+ "window": "T30_K5",
+ "runs_total": 827,
+ "runs_scored": 827,
+ "cells": 210,
+ "tasks": 54,
+ "gate": {
+  "auc": 0.569,
+  "range95": [
+   0.5247,
+   0.6127
+  ],
+  "bar": 0.5,
+  "passed": true
+ },
+ "step_count_reference": {
+  "auc": 0.6135,
+  "range95": [
+   0.5519,
+   0.6717
+  ],
+  "note": "final run length; unknown to a live monitor at step t"
+ },
+ "auc_size_weighted": 0.5674,
+ "auc_pooled": 0.5923,
+ "by_harness": {
+  "mini-swe-agent": 0.529,
+  "native": 0.58,
+  "openhands": 0.595,
+  "terminus-2": 0.511
+ }
+}

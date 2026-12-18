@@ -1,0 +1,20 @@
+{
+ "rule": "each window's within-cell AUC must be higher than the previous window's (any amount); order W26_75 -> W31_75 -> W41_75 -> W51_75 -> W61_75; stop at the first that is not",
+ "steps": [
+  {
+   "window": "W26_75",
+   "auc": 0.6158
+  },
+  {
+   "window": "W31_75",
+   "auc": 0.6112,
+   "vs_previous": -0.0046,
+   "vs_previous_range95": [
+    -0.0145,
+    0.0055
+   ],
+   "improved": false
+  }
+ ],
+ "last_window_that_improved_or_start": "W26_75"
+}

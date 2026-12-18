@@ -1,0 +1,31 @@
+{
+ "window": "W51_75",
+ "runs_total": 3828,
+ "runs_scored": 3828,
+ "cells": 788,
+ "a_gate": {
+  "auc": 0.6123,
+  "range95": [
+   0.5837,
+   0.6396
+  ],
+  "floor": 0.5323,
+  "passed": true
+ },
+ "b_drop_vs_1_75": {
+  "auc_1_75_same_cells": 0.6259,
+  "diff": -0.0136,
+  "range95": [
+   -0.0297,
+   0.0033
+  ]
+ },
+ "auc_size_weighted": 0.6153,
+ "auc_pooled": 0.6271,
+ "by_harness": {
+  "mini-swe-agent": 0.595,
+  "native": 0.607,
+  "openhands": 0.637,
+  "terminus-2": 0.609
+ }
+}

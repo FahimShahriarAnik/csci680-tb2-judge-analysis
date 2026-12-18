@@ -1,0 +1,22 @@
+{
+ "model": "gpt-oss:120b",
+ "mode": "reason",
+ "plan": "q1",
+ "rep": 1,
+ "tag": "gpt-oss-120b_reason",
+ "digest": "714d86958b6e870a9320e78126ac1ce3477727a1cd9bf7194b8ace0d84c62fd8",
+ "ollama": "0.40.1",
+ "node": "bg15",
+ "gpu": "NVIDIA H100 NVL",
+ "num_ctx": 16384,
+ "prompt_hash": "f649e73a530a",
+ "system_hash": "2f0b7a50f559",
+ "smoke_n": 100,
+ "smoke_step": 34,
+ "started": "2026-12-04 19:46:07",
+ "planned_calls": 6233,
+ "status": "finished",
+ "finished": "2026-12-04 20:52:24",
+ "new_calls": 6233,
+ "minutes": 66.3
+}

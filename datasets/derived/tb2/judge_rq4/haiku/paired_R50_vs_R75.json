@@ -1,0 +1,11 @@
+{
+ "what": "within-cell AUC, Haiku 4.5, steps 1-50 minus steps 1-75, paired on the same cells",
+ "diff": -0.0681,
+ "range95": [
+  -0.0928,
+  -0.0404
+ ],
+ "cells": 788,
+ "tasks": 77,
+ "bootstrap": "20,000 task resamples, numpy default_rng(0)"
+}
